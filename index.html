@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днем Рождения, Макс!-Камико мой любимый</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #000;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+            padding: 40px;
+            text-align: center;
+            transform: scale(0.95);
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        #slide1 { background-color: #0a0a0a; }
+        #slide2 { background-color: #111111; }
+        #slide3 { background-color: #050505; }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+        }
+
+        p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin-bottom: 45px;
+            color: #ccc;
+        }
+
+        /* Выделение капса для твоего стиха */
+        .poem {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #fff;
+            line-height: 2;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            font-size: 1rem;
+            font-family: inherit;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background-color: transparent;
+            color: #fff;
+            border: 1px solid #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #fff;
+            color: #000;
+        }
+
+        /* Скример */
+        #screamer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: black;
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        #screamer img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="scream-sound" src="https://www.soundjay.com/human/sounds/shriek-1.mp3" preload="auto"></audio>
+
+    <div class="slide active" id="slide1">
+        <h1>M A X</h1>
+        <p>Дорогой Макс, поздравляю тебя с днем рождения! Желаю, чтобы в твоей жизни всё складывалось идеально, здоровье не подводило, а цели достигались по щелчку пальцев. Ну а теперь — главное напутствие...</p>
+        <button class="btn" onclick="nextSlide(2)">Читать далее</button>
+    </div>
+
+    <div class="slide" id="slide2">
+        <h1>W I S H E S</h1>
+        <p class="poem">
+            ЧТОБ У ТЕБЯ ВСЕГДА СТОЯЛ...<br>
+            ВИНОМ НАПОЛНЕННЫЙ БОКАЛ...<br>
+            ЧТОБЫ ТЕБЕ ВСЕГДА ДАВАЛИ...<br>
+            НАГРАДЫ, ПОЧЕСТИ, МЕДАЛИ...<br>
+            ЧТОБ НИКОГДА НЕ ОПУСКАЛСЯ,<br>
+            А В НУЖНЫЙ МИГ ВСЕГДА ПОДНЯЛСЯ...<br>
+            ТВОЙ ДОБРЫЙ И ВЕСЕЛЫЙ ВЗГЛЯД!!!<br><br>
+            С ДНЕМ РОЖДЕНИЯ, ШЕФ!!!!!!
+        </p>
+        <button class="btn" onclick="nextSlide(3)">Забрать подарок 🎁</button>
+    </div>
+
+    <div class="slide" id="slide3">
+        <h1>P R E S E N T</h1>
+        <p>Здесь должна была быть ссылка на твой подарок, но система требует финального подтверждения администратора.</p>
+        <button class="btn" onclick="activateScreamer()">ПОДТВЕРДИТЬ ВХОД</button>
+    </div>
+
+    <div id="screamer">
+        <img id="screamer-img" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Z0cmN0ZzZ0YndpaXN3Ym95b3E0bXN5cXN5b3E0bXN5cXN5b3E0bSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3Owa0TWYqHi5RZYH9M/giphy.gif" alt="BOO!">
+    </div>
+
+    <script>
+        function nextSlide(slideNumber) {
+            document.querySelector('.slide.active').classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('slide' + slideNumber).classList.add('active');
+            }, 100); 
+        }
+
+        function activateScreamer() {
+            const screamer = document.getElementById('screamer');
+            const sound = document.getElementById('scream-sound');
+            
+            sound.play().catch(error => console.log("Ошибка звука: ", error));
+            screamer.style.display = 'flex';
+
+            if (navigator.vibrate) {
+                navigator.vibrate([500, 110, 500, 110, 450]);
+            }
+        }
+    </script>
+</body>
+</html>
